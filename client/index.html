@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebRTC Video Room</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>غرفة مكالمة فيديو WebRTC</h1>
+    <div id="share-link-container" style="display:none; text-align:center; margin-bottom:12px;">
+      <input id="share-link" type="text" readonly style="width:60%;" />
+      <button id="copy-link">نسخ الرابط</button>
+      <a id="share-link-anchor" href="#" target="_blank" style="display:inline-block; margin-top:8px; color:blue; text-decoration:underline;">افتح الرابط</a>
+    </div>
+    <div id="join-section">
+      <input id="room-id" type="text" placeholder="معرّف الغرفة" />
+      <input id="username" type="text" placeholder="اسم المستخدم" />
+      <button id="join-btn">انضمام</button>
+    </div>
+    <div id="video-section" style="display:none;">
+      <div class="main-content">
+        <div id="videos-grid"></div>
+        <div class="controls">
+          <button id="toggle-mic">🎤 إيقاف/تشغيل الميكروفون</button>
+          <button id="toggle-cam">📷 إيقاف/تشغيل الكاميرا</button>
+          <button id="share-screen">🖥️ مشاركة الشاشة</button>
+          <button id="leave-room" style="background-color: #dc3545; color: white;">🚪 مغادرة الغرفة</button>
+        </div>
+        <div id="chat-section" style="margin-top: 12px; border-top: 1px solid #ccc; padding-top: 8px; display: none;">
+          <strong>الدردشة:</strong>
+          <div id="chat-messages" style="height: 150px; overflow-y: auto; background: #f9f9f9; padding: 4px; margin: 4px 0; border-radius: 4px;"></div>
+          <input id="chat-input" type="text" placeholder="اكتب رسالة..." style="width: 70%; padding: 4px;" />
+          <button id="send-chat" style="padding: 4px 8px;">إرسال</button>
+        </div>
+        <div id="log"></div>
+      </div>
+    </div>
+  </div>
+  <div id="sidebar" class="sidebar collapsed" style="display:none;">
+    <button id="toggle-sidebar" title="إظهار/إخفاء لوحة التحكم" aria-expanded="false">☰</button>
+    <h3>لوحة تحكم المضيف</h3>
+    <div id="join-requests-container" style="margin-bottom:12px; display:none;">
+      <strong>طلبات الانضمام:</strong>
+      <ul id="join-requests" style="list-style:none; padding:0; margin:0;"></ul>
+    </div>
+    <div id="room-users-container" style="margin-bottom:12px;">
+      <strong>المتصلون في الغرفة:</strong>
+      <ul id="room-users" style="list-style:none; padding:0; margin:0;"></ul>
+    </div>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="media.js"></script>
+  <script src="webrtc.js"></script>
+  <script src="ui.js"></script>
+  <script src="chat.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
